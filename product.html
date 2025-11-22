@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Product Details - Art.Amour</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root{--accent:#8B5C2A;--text:#2d1e12}
+    .product-page { max-width: 980px; margin: 36px auto; padding: 0 20px; }
+    /* Centered single-column layout for a full view */
+    .product-hero { display:block; text-align:center; }
+    .product-hero img { max-width: 92%; max-height: 72vh; width: auto; height: auto; border-radius:12px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); margin: 0 auto; display:block; }
+    .product-meta { margin-top: 18px; text-align: center; }
+    .product-meta h1 { margin: 8px 0; color:var(--text); font-size:1.6rem; }
+    .product-meta .price { font-size:1.2rem; color:var(--accent); margin: 8px 0 12px; }
+    .back-link { display:inline-block; margin-bottom:18px; color:var(--accent); text-decoration:none; }
+    .product-description { color:#3b2b20; line-height:1.5; max-width:800px; margin: 8px auto; }
+    .product-actions { margin-top:18px; display:flex; gap:12px; justify-content:center; }
+    .product-actions .btn { margin: 0; }
+    @media (min-width:1100px){ .product-hero img { max-width: 72%; } }
+  </style>
+</head>
+<body>
+  <main class="product-page">
+    <a class="back-link" href="index.html">← Back to gallery</a>
+    <div id="product-root">
+      <p>Loading product…</p>
+    </div>
+  </main>
+
+  <script>
+    // Explicit artwork metadata (includes description, dimensions, medium, framing)
+    const artworks = [
+      { id: 1, title: 'Handmade Wall Hanging', img: 'assets/handmade wall hanging.JPG', price: 1500, desc: 'Hand-embroidered wall hanging with warm earthy tones.', dimensions: '24 x 18 in', medium: 'Cotton, Embroidery Thread', framing: 'Unframed (ready to hang)' },
+      { id: 2, title: 'Lord Ganesha Frame', img: 'assets/lord ganesha frame.JPG', price: 2000, desc: 'A devotional framed piece depicting Lord Ganesha in vibrant pigments.', dimensions: '18 x 24 in', medium: 'Acrylic on board', framing: 'Wooden frame included' },
+      { id: 3, title: 'Lotus Mandala Frame', img: 'assets/lotus mandala frame.PNG', price: 3500, desc: 'Intricate lotus mandala inspired by traditional motifs.', dimensions: '20 x 20 in', medium: 'Mixed media on canvas', framing: 'Float frame' },
+      { id: 4, title: 'Mandala Art Frame', img: 'assets/mandala art frame.JPG', price: 3000, desc: 'Hand-painted mandala with gold accents.', dimensions: '22 x 22 in', medium: 'Gouache on board', framing: 'Framed with glass' },
+      { id: 5, title: 'Flower Modern Art', img: 'assets/modern art.PNG', price: 4000, desc: 'Modern floral composition, bold brush strokes and layered textures.', dimensions: '30 x 24 in', medium: 'Acrylic on canvas', framing: 'Unframed' },
+      { id: 6, title: 'Cupcake Frame', img: 'assets/morden art cupcake.JPG', price: 1500, desc: 'Playful modern piece featuring a cupcake motif.', dimensions: '12 x 12 in', medium: 'Digital print on archival paper', framing: 'Framed' },
+      { id: 7, title: 'Shri Radha Lippan Art', img: 'assets/shri radha lippan art.JPG', price: 3000, desc: 'Traditional Lippan work celebrating folk patterns.', dimensions: '18 x 18 in', medium: 'Clay & natural pigments', framing: 'Mounted' },
+      { id: 8, title: 'Dupatta Design', img: 'assets/dupatta design.JPG', price: 4000, desc: 'Textile design inspired by classic motifs, adaptable for wearable art.', dimensions: 'Length varies', medium: 'Printed fabric', framing: 'Not applicable' },
+      { id: 9, title: 'Resin Art', img: 'assets/resin art.JPG', price: 3500, desc: 'Glossy resin piece with embedded natural materials.', dimensions: '14 x 10 in', medium: 'Resin, mixed elements', framing: 'Acrylic frame' }
+    ];
+
+    function qs(name) {
+      const params = new URLSearchParams(location.search);
+      return params.get(name);
+    }
+
+    const id = parseInt(qs('id') || '0', 10);
+    const root = document.getElementById('product-root');
+    const art = artworks.find(a => a.id === id);
+    if (!art) {
+      root.innerHTML = '<p style="text-align:center">Product not found. <a href="index.html">Return to gallery</a></p>';
+    } else {
+      root.innerHTML = `
+        <div class="product-hero">
+          <img src="${art.img}" alt="${art.title}">
+          <div class="product-meta">
+            <h1>${art.title}</h1>
+            <div class="price">₹${art.price}</div>
+            <div class="product-description">${art.desc}</div>
+            <ul style="list-style:none;padding:0;margin:12px 0;color:#3b2b20;">
+              <li><strong>Dimensions:</strong> ${art.dimensions}</li>
+              <li><strong>Medium:</strong> ${art.medium}</li>
+              <li><strong>Framing:</strong> ${art.framing}</li>
+            </ul>
+            <div class="product-actions">
+              <a class="btn" href="index.html">Back to gallery</a>
+              <button class="btn" onclick="window.open('${art.img}', '_blank')">Open image</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

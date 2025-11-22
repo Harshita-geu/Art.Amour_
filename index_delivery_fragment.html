@@ -1,0 +1,28 @@
+<!-- Delivery modal fragment inserted into index.html via patch (for reference) -->
+<div id="delivery-modal" class="delivery-modal" aria-hidden="true">
+    <div class="delivery-overlay"></div>
+    <div class="delivery-panel" role="dialog" aria-modal="true" aria-labelledby="delivery-title">
+        <button class="delivery-close" aria-label="Close delivery form">×</button>
+        <h3 id="delivery-title">Delivery Details</h3>
+        <div class="delivery-body">
+            <form id="delivery-fullform" class="delivery-form">
+                <label>Name
+                    <input type="text" id="df-name" name="name" placeholder="Full name" required />
+                </label>
+                <label>Place
+                    <input type="text" id="df-place" name="place" placeholder="City / Town" required />
+                </label>
+                <label>Delivery address
+                    <textarea id="df-address" name="address" placeholder="House, street, locality, landmark" rows="3" required></textarea>
+                </label>
+                <label>Phone
+                    <input type="tel" id="df-phone" name="phone" placeholder="+91 9XXXXXXXXX" required />
+                </label>
+                <div class="delivery-actions">
+                    <button type="button" id="df-submit" class="btn btn--primary">Submit details</button>
+                    <button type="button" id="df-cancel" class="btn btn--ghost">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

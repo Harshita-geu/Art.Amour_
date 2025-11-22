@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art.amour - Handmade Framed Paintings</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <script defer src="js/main.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Art.amour</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#cart" id="cart-link">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-media">
+                <video id="hero-video" autoplay muted loop playsinline>
+                    <source src="assets/shiv.mp4" type="video/mp4">
+                    <source src="assets/shiv.webm" type="video/webm">
+                    <!-- If no video, JS will hide this element and show the fallback image -->
+                </video>
+                <img id="hero-fallback" src="assets/shri radha lippan art.JPG" alt="Hero background" />
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <h1>Handmade with Love!</h1>
+                <p>Discover unique, handmade art for your space.</p>
+                <a href="#gallery" class="btn">Shop Now</a>
+            </div>
+        </section>
+        <div class="filters" aria-hidden="false">
+            <button class="filter-btn" data-style="all">All</button>
+            <button class="filter-btn" data-style="resign">Resign art</button>
+            <button class="filter-btn" data-style="modern">Modern</button>
+            <button class="filter-btn" data-style="classic">Classic</button>
+            <button class="filter-btn" data-style="lippan">Lippan art</button>
+        </div>
+        <section id="gallery" class="featured-artworks">
+            <div class="featured-note">
+                <p>NOTE- For exclusive resin artworks and custom-designed dupattas, please DM us!</p>
+            </div>
+            <h2>Featured Artworks</h2>
+            <div class="art-grid" id="art-grid">
+                <!-- Artworks will be injected by JS from assets list -->
+            </div>
+        </section>
+        <section id="about" class="about-artist">
+            <h2>About the Artist</h2>
+            <div class="about-content">
+                <div class="about-artist-photo">
+                    <img src="artist/the artist.JPG" alt="Artist portrait" class="artist-img-below">
+                    <div class="artist-name">HARSHITA SHASTRI</div>
+                </div>
+                <div class="about-text">
+                    <p class="lead">Art.Amour by Harshita Shastri transforms memory and light into small, handmade framed paintings. Working with hand-mixed pigments and layered textures, she composes quiet, luminous surfaces that hold a gentle, lingering intensity. Each piece is a tactile keepsake—carefully framed and finished—to bring warmth and poetry to everyday spaces.</p>
+                </div>
+            </div>
+            <div class="custom-note">
+                <p>NOTE- We love bringing your ideas to life! We create customized art pieces too—feel free to contact us for your special request.</p>
+            </div>
+        </section>
+        <section id="contact" class="contact-section">
+            <h2>Contact</h2>
+            <form id="contact-form">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit">Send</button>
+            </form>
+            <div class="social-links">
+                <a href="https://instagram.com/art.amour_2006" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram @art.amour_2006 (opens in a new tab)">
+                    <img src="assets/instagram.svg" alt="Instagram logo" class="social-logo" aria-hidden="true">
+                    @art.amour_2006
+                </a>
+                <a href="https://facebook.com/Harshita.Shastri" class="social-icon" target="_blank" rel="noopener" aria-label="Facebook profile Harshita Shastri (opens in a new tab)">
+                    <img src="assets/facebook.svg" alt="Facebook logo" class="social-logo" aria-hidden="true">
+                    Harshita Shastri
+                </a>
+            </div>
+            <div class="whatsapp-container">
+                <a href="https://wa.me/917983349163" class="social-icon whatsapp-link" target="_blank" rel="noopener" aria-label="WhatsApp chat +91 7983349163 (opens in a new tab)">
+                    <img src="assets/whatsapp.svg" alt="WhatsApp logo" class="social-logo" aria-hidden="true">-7983349163
+                </a>
+            </div>
+        </section>
+        <section id="cart" class="cart-section">
+            <h2>Your Cart</h2>
+            <div id="cart-items">
+                <!-- Cart items will be injected by JS -->
+            </div>
+            <div id="checkout-area">
+                <button id="checkout-btn">Checkout</button>
+                <button id="continue-shopping" class="btn btn--ghost">Continue shopping</button>
+            </div>
+        </section>
+        <!-- Checkout modal (hidden by default) -->
+        <div id="checkout-modal" class="checkout-modal" aria-hidden="true">
+            <div class="checkout-overlay"></div>
+            <div class="checkout-panel" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+                <button class="checkout-close" aria-label="Close checkout">×</button>
+                <h3 id="checkout-title">Checkout</h3>
+                <div class="checkout-body">
+                    <div class="checkout-items" id="checkout-items">
+                        <!-- populated by JS -->
+                    </div>
+                    <div class="checkout-summary" id="checkout-summary">
+                        <!-- summary + totals populated by JS -->
+                    </div>
+                    <!-- Simplified checkout: single centered Proceed button -->
+                    <div class="checkout-actions" style="justify-content:center;">
+                        <button id="proceed-btn" class="btn btn--primary">Save</button>
+                    </div>
+                    <div style="text-align:center; margin-top:8px;">
+                        <button id="checkout-cancel" class="btn btn--ghost">Continue shopping</button>
+                    </div>
+                </div>
+            </div>
+                    </div>
+                    <!-- Delivery modal (opens when user clicks Proceed) -->
+                    <div id="delivery-modal" class="delivery-modal" aria-hidden="true">
+                        <div class="delivery-overlay"></div>
+                        <div class="delivery-panel" role="dialog" aria-modal="true" aria-labelledby="delivery-title">
+                            <button class="delivery-close" aria-label="Close delivery form">×</button>
+                            <h3 id="delivery-title">Delivery Details</h3>
+                            <div class="delivery-body">
+                                <form id="delivery-fullform" class="delivery-form">
+                                    <label>Name
+                                        <input type="text" id="df-name" name="name" placeholder="Full name" required />
+                                    </label>
+                                    <label>Place
+                                        <input type="text" id="df-place" name="place" placeholder="City / Town" required />
+                                    </label>
+                                    <label>Delivery address
+                                        <textarea id="df-address" name="address" placeholder="House, street, locality, landmark" rows="3" required></textarea>
+                                    </label>
+                                    <label>Phone
+                                        <input type="tel" id="df-phone" name="phone" placeholder="+91 9XXXXXXXXX" required />
+                                    </label>
+                                    <div class="delivery-actions">
+                                        <button type="button" id="df-submit" class="btn btn--primary">Save &amp; Proceed</button>
+                                        <button type="button" id="df-cancel" class="btn btn--ghost">Cancel</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 Art.amour. All rights reserved.</p>
+    </footer>
+</body>
+</html>

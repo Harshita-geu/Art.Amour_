@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Full View - Art.Amour</title>
+  <style>
+    :root{--bg:#0b0b0b;--text:#fff}
+    html,body{height:100%;margin:0}
+    body{background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;font-family:system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    .container{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+    .full-img{max-width:98%;max-height:98%;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,0.6)}
+    .controls{position:absolute;top:18px;left:18px;display:flex;gap:8px}
+    .controls .btn{background:#fff;color:#2d1e12;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .caption{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;text-shadow:0 4px 18px rgba(0,0,0,0.6);}
+    @media (max-width:520px){ .controls .btn{padding:6px 8px} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="controls">
+      <button id="back" class="btn">Back</button>
+      <button id="open" class="btn">Open image</button>
+    </div>
+    <img id="fullImage" class="full-img" src="" alt="Full product image">
+  </div>
+  <script>
+    const assetFiles = [
+      'handmade wall hanging.JPG',
+      'lord ganesha frame.JPG',
+      'lotus mandala frame.PNG',
+      'mandala art frame.JPG',
+      'modern art.PNG',
+      'morden art cupcake.JPG',
+      'shri radha lippan art.JPG',
+      'dupatta design.JPG',
+      'resin art.JPG'
+    ];
+    function filenameToTitle(fileName) {
+      const name = fileName.replace(/\.[^/.]+$/, '');
+      return name.split(/[_\-\s]+/).map(w => w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(' ');
+    }
+    const artworks = assetFiles.map((f,i)=>({id:i+1,title:filenameToTitle(f),img:`assets/${f}`}));
+
+    function qs(name){return new URLSearchParams(location.search).get(name)}
+    const id = parseInt(qs('id')||'0',10);
+    const art = artworks.find(a=>a.id===id);
+    const imgEl = document.getElementById('fullImage');
+    const back = document.getElementById('back');
+    const open = document.getElementById('open');
+    if(!art){ imgEl.src=''; }
+    else{ imgEl.src=art.img; imgEl.alt=art.title; }
+
+    back.addEventListener('click', ()=>{ window.location.href='index.html' });
+    open.addEventListener('click', ()=>{ if(art) window.open(art.img,'_blank') });
+    // close on Escape -> go back
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') window.location.href='index.html' });
+  </script>
+</body>
+</html>
